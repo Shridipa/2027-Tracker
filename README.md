@@ -1,40 +1,39 @@
 # Year in Motion
 
-A gentle, game-like 2027 personal growth tracker. The original vanilla HTML, CSS and JavaScript implementation has been retained and extended.
+**A little progress. A life in motion.** A responsive, gentle personal-growth dashboard built with vanilla HTML, CSS and JavaScript.
+
+## Features
+
+- Responsive dashboard with Home, Goals, Habits, Journal and Insights.
+- A visual goal garden: goals become seedlings, homes and castles as progress grows.
+- Create, edit and delete goals; track progress with small increments and milestone feedback.
+- Daily habits with one-tap completion and a 28-day activity calendar.
+- Daily journal with mood, a small win and tomorrow's intention.
+- Progress overview and rotating reflection prompts.
+- Export personal data as a JSON backup.
+- Reduced-motion support, keyboard focus states and local mascot artwork.
 
 ## Run locally
 
-You do not need a build step or package installation.
+No build step or package installation is required. Open `index.html`, or run:
 
-1. Open this folder in VS Code.
-2. Start a local static server (for example, the **Live Server** VS Code extension), or run `python -m http.server 8000` in this folder.
-3. Visit `http://localhost:8000`.
+```bash
+python -m http.server 8000
+```
 
-Opening `index.html` directly also works in modern browsers, although a local server is recommended.
-
-## Included
-
-- Isometric goal world that grows as monthly check-ins are recorded.
-- Create, edit, search and delete resolutions, with undo for deletion.
-- Monthly status check-ins and short reflections.
-- Daily mood, accomplishment and tomorrow-intention journal.
-- Reflection archive, progress overview and monthly heatmap.
-- JSON export and restore so personal data can be backed up or moved between browsers.
-- Local goat mascot asset, responsive layout and reduced-motion support.
+Then visit http://localhost:8000.
 
 ## Data and privacy
 
-This version stores data in the browser's `localStorage` on the device where it is used. It does **not** yet have cloud sync, user accounts or a shared database. Use **Insights → Export my data** to make a backup before clearing browser data or changing devices. The import option restores a previously exported JSON backup.
+The app stores goals, habits, habit logs and journal entries in this browser's `localStorage`. Use **Export my data** to save a JSON backup. Clearing browser data or switching devices does not sync or restore data automatically.
 
-## Project files
+## Current scope
 
-- `index.html` — app screens and accessible form markup.
-- `app.js` — application state, rendering and interactions.
-- `tokens.css` — palette and typography variables.
-- `components.css` — shared control styles and accessibility defaults.
-- `style.css` — page layout, responsive styling and visual details.
-- `*.webp` — local Year of the Goat mascot artwork.
+This is a complete static front-end MVP, not yet a cloud-connected multi-user product. Supabase authentication/database sync, server-side AI reflections, friend challenges, photo memories, and production monitoring still require backend configuration and implementation. No journal data is sent to an AI provider by this version.
 
-## Next production step
+## Tech
 
-For multi-device access, add Supabase Auth and a PostgreSQL database with row-level security. Do not put service-role keys or other secrets in browser JavaScript. The current app is deliberately usable without credentials while that backend is configured.
+- HTML5
+- CSS3 (responsive layout, motion and reduced-motion handling)
+- Vanilla JavaScript
+- Browser localStorage
