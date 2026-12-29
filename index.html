@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#70252b">
+  <meta name="description" content="A gentle, game-like space to track your goals, notice small wins and reflect on your year.">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Year in Motion</title>
+</head>
+<body data-screen="year">
+  <main class="room" id="yearScreen">
+    <header class="room-header">
+      <div class="room-brand">
+        <h1>Year in Motion</h1>
+        <p>2027 Year of the Goat (丁未年)</p>
+      </div>
+      <span class="room-stamp">A year, at your pace</span>
+      <nav class="room-nav" aria-label="Main navigation">
+        <button type="button" data-nav="year" aria-current="page">My Resolutions</button>
+        <button type="button" data-nav="checkin">Monthly Check-In</button>
+        <button type="button" data-nav="reflections">Reflections</button>
+        <button type="button" data-nav="insights">Insights</button>
+      </nav>
+    </header>
+    <svg id="scene" viewBox="-430 -250 860 720" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Resolution piles on the year floor"></svg>
+    <img
+      class="goat-mascot"
+      id="mascot"
+      data-mood="growing"
+      src="pngtree-cute-3d-chinese-new-year-goat-mascot-holding-red-envelopes-png-image_20609001.webp"
+      alt="Year of the Goat mascot holding red envelopes"
+      draggable="false">
+  </main>
+
+  <aside class="year-aside" id="yearAside">
+    <section class="card" id="card" aria-live="polite"></section>
+    <section class="list">
+      <div class="find">
+        <input id="find" type="search" placeholder="Find a resolution" aria-label="Find a resolution">
+        <button class="go" id="add" type="button">+ Add</button>
+      </div>
+      <ul id="list"></ul>
+      <div class="empty-state" id="yearEmpty" hidden>
+        <p>No resolutions on the board yet.</p>
+        <p>Add one intention to start your year.</p>
+      </div>
+      <div class="example-line" id="exampleLine" hidden>
+        <span>Examples, to show how it works. Saved in this browser only.</span>
+        <button type="button" class="text-button" id="clearAllButton">Clear examples</button>
+      </div>
+      <div class="confirm-box" id="clearConfirm" hidden>
+        <p id="clearQuestion">Clear examples and start fresh?</p>
+        <div class="action-row">
+          <button type="button" class="screen-button danger" id="confirmClear">Yes, clear examples</button>
+          <button type="button" class="screen-button" id="cancelClear">Keep them</button>
+        </div>
+      </div>
+      <div class="undo-toast" id="undoToast" hidden>
+        <span id="undoMessage">Resolution removed.</span>
+        <button type="button" class="text-button" id="undoDelete">Undo</button>
+      </div>
+    </section>
+    <div class="aside-bottom">
+      <p id="floorSummary">Your resolutions take shape month by month.</p>
+      <button type="button" class="go" data-go-manage>+ Add Resolution</button>
+    </div>
+  </aside>
+
+  <section id="checkinScreen" class="secondary-screen" hidden>
+    <div class="secondary-inner">
+      <header class="screen-top">
+        <div>
+          <h1>Check in with yourself.</h1>
+          <p class="screen-lead">A small note can help you notice how far you have come.</p>
+        </div>
+        <nav class="screen-nav" aria-label="Main navigation">
+          <button type="button" data-nav="year">My Resolutions</button>
+          <button type="button" data-nav="checkin" aria-current="page">Monthly Check-In</button>
+          <button type="button" data-nav="reflections">Reflections</button>
+          <button type="button" data-nav="insights">Insights</button>
+        </nav>
+      </header>
+      <section class="screen-panel checkin-panel" aria-labelledby="checkinHeading">
+        <h2 id="checkinHeading">A moment to reflect</h2>
+        <p class="subtle">The Year of the Goat begins in February 2027. January is here for your own intentions, too.</p>
+        <div class="month-scrubber-wrap">
+          <div class="month-scrubber" id="monthScrubber" aria-label="Choose a month in 2027"></div>
+          <p class="scrubber-counts" id="scrubberCounts"></p>
+        </div>
+        <form id="checkinForm" class="form-layout">
+          <label class="np-field" for="checkResolution">Resolution
+            <select class="np-select" id="checkResolution" name="resolution" required></select>
+          </label>
+          <label class="np-field" for="checkMonth">Month
+            <select class="np-select" id="checkMonth" name="month" required></select>
+          </label>
+          <fieldset class="np-field status-field">
+            <legend>Choose the status that fits this month</legend>
+            <div class="status-options">
+              <div class="status-choice"><input id="statusOn" type="radio" name="status" value="on-track"><label for="statusOn"><i class="status-dot on-track"></i>On Track</label></div>
+              <div class="status-choice"><input id="statusOff" type="radio" name="status" value="off-track"><label for="statusOff"><i class="status-dot off-track"></i>Off Track</label></div>
+              <div class="status-choice"><input id="statusDone" type="radio" name="status" value="done"><label for="statusDone"><i class="status-dot done"></i>Done</label></div>
+            </div>
+          </fieldset>
+          <label class="np-field wide" for="reflection">A few words to remember
+            <textarea class="np-textarea" id="reflection" name="reflection" maxlength="240" placeholder="What did you notice this month?"></textarea>
+            <span class="field-hint">Saved automatically after you choose a status.</span>
+          </label>
+          <p class="np-note" id="checkinMessage" role="status" aria-live="polite">Changes save in this browser as you go.</p>
+          <div class="action-row">
+            <button class="go" type="submit">Save &amp; Next</button>
+            <button class="plain" type="button" id="removeCheckin" hidden>Remove this check-in</button>
+          </div>
+        </form>
+      </section>
+      <section class="screen-panel daily-panel" aria-labelledby="dailyHeading">
+        <div class="section-bar"><div><h2 id="dailyHeading">A little progress today</h2><p class="section-hint">A private daily note, separate from your monthly goal check-in.</p></div></div>
+        <form id="dailyForm" class="form-layout daily-form">
+          <label class="np-field" for="dailyDate">Date<input class="np-input" id="dailyDate" name="date" type="date" required></label>
+          <label class="np-field" for="dailyMood">How are you feeling?<select class="np-select" id="dailyMood" name="mood"><option value="bright">😊 Good</option><option value="steady">🙂 Okay</option><option value="low">🌧️ A little low</option><option value="tired">😴 Tired</option><option value="proud">✨ Proud</option></select></label>
+          <label class="np-field wide" for="dailyWin">One thing I did today<textarea class="np-textarea" id="dailyWin" name="win" maxlength="500" placeholder="It can be tiny. It still counts."></textarea></label>
+          <label class="np-field wide" for="dailyTomorrow">Tomorrow, I want to…<input class="np-input" id="dailyTomorrow" name="tomorrow" maxlength="180" placeholder="One gentle intention for tomorrow"></label>
+          <p class="np-note wide" id="dailyMessage" role="status" aria-live="polite">Your daily notes stay on this device.</p>
+          <div class="action-row wide"><button class="go" type="submit">Save today's note</button></div>
+        </form>
+        <div id="dailyHistory" class="daily-history" aria-live="polite"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="manageScreen" class="secondary-screen" hidden>
+    <div class="secondary-inner">
+      <header class="screen-top">
+        <div>
+          <h1>Make room for what matters.</h1>
+          <p class="screen-lead">Add a resolution, or reshape one as your year changes.</p>
+        </div>
+        <nav class="screen-nav" aria-label="Main navigation">
+          <button type="button" data-nav="year">My Resolutions</button>
+          <button type="button" data-nav="checkin">Monthly Check-In</button>
+          <button type="button" data-nav="reflections">Reflections</button>
+          <button type="button" data-nav="insights">Insights</button>
+        </nav>
+      </header>
+      <section class="screen-panel" aria-labelledby="manageHeading">
+        <h2 id="manageHeading">Add a resolution</h2>
+        <form id="resolutionForm" class="form-layout">
+          <label class="np-field wide" for="resolutionName">Resolution
+            <input class="np-input" id="resolutionName" name="name" maxlength="54" required placeholder="For example, learn to bake bread">
+          </label>
+          <label class="np-field wide" for="resolutionWhy">Why it matters to me
+            <textarea class="np-textarea" id="resolutionWhy" name="why" maxlength="120" placeholder="A little reminder of what is behind this goal."></textarea>
+            <span class="field-hint">Optional, up to 120 characters.</span>
+          </label>
+          <label class="np-field" for="resolutionEmblem">Choose an emblem
+            <select class="np-select" id="resolutionEmblem" name="emblem">
+              <option value="runner">The runner</option>
+              <option value="books">The book stack</option>
+              <option value="sprout">The little sprout</option>
+            </select>
+          </label>
+          <p class="np-note" id="resolutionMessage" role="status"></p>
+          <div class="action-row wide">
+            <button class="go" id="saveResolution" type="submit">Add resolution</button>
+            <button class="plain" id="cancelEdit" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="section-bar">
+          <h2 id="manageListHeading">On your list</h2>
+          <span class="section-hint" id="goalCount"></span>
+        </div>
+        <div class="manage-list" id="manageList"></div>
+        <div class="empty-state" id="manageEmpty" hidden>
+          <p>Your list is clear.</p>
+          <p>Add a resolution above whenever one comes to mind.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="reflectionsScreen" class="secondary-screen" hidden>
+    <div class="secondary-inner">
+      <header class="screen-top">
+        <div>
+          <h1>Notes from the year.</h1>
+          <p class="screen-lead">Your monthly reflections, gathered in one place.</p>
+        </div>
+        <nav class="screen-nav" aria-label="Main navigation">
+          <button type="button" data-nav="year">My Resolutions</button>
+          <button type="button" data-nav="checkin">Monthly Check-In</button>
+          <button type="button" data-nav="reflections" aria-current="page">Reflections</button>
+          <button type="button" data-nav="insights">Insights</button>
+        </nav>
+      </header>
+      <section class="screen-panel reflections-panel" aria-label="Saved reflections">
+        <div class="reflection-filters">
+          <label class="np-field" for="reflectionResolution">Resolution
+            <select class="np-select" id="reflectionResolution"><option value="all">All resolutions</option></select>
+          </label>
+          <label class="np-field" for="reflectionMonth">Month
+            <select class="np-select" id="reflectionMonth"><option value="all">All months</option></select>
+          </label>
+          <label class="np-field" for="reflectionStatus">Status
+            <select class="np-select" id="reflectionStatus">
+              <option value="all">All statuses</option>
+              <option value="done">Done</option>
+              <option value="on-track">On Track</option>
+              <option value="off-track">Off Track</option>
+            </select>
+          </label>
+          <label class="sample-toggle"><input type="checkbox" id="showSampleNotes" checked> Show sample notes</label>
+        </div>
+        <div class="reflection-list" id="reflectionList"></div>
+        <div class="empty-state" id="reflectionEmpty" hidden>
+          <p id="reflectionEmptyText">No reflections match these filters.</p>
+          <button type="button" class="go" id="reflectionLogCta" data-nav="checkin">Log a check-in</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="insightsScreen" class="secondary-screen" hidden>
+    <div class="secondary-inner">
+      <header class="screen-top">
+        <div>
+          <h1>A year in perspective.</h1>
+          <p class="screen-lead">A gentle snapshot of the steps you have recorded.</p>
+        </div>
+        <nav class="screen-nav" aria-label="Main navigation">
+          <button type="button" data-nav="year">My Resolutions</button>
+          <button type="button" data-nav="checkin">Monthly Check-In</button>
+          <button type="button" data-nav="reflections">Reflections</button>
+          <button type="button" data-nav="insights" aria-current="page">Insights</button>
+        </nav>
+      </header>
+      <div class="insights-bento">
+        <section class="insight-momentum" aria-label="Yearly momentum">
+          <div class="momentum-ring" id="insightRing"><span id="insightMomentum">0%</span></div>
+          <div>
+            <h2>Yearly momentum</h2>
+            <p class="subtle" id="insightCaption"></p>
+            <div class="status-counts insight-counts">
+              <span class="count-item"><i class="status-dot done"></i><b id="insightDone">0</b> Done</span>
+              <span class="count-item"><i class="status-dot on-track"></i><b id="insightOnTrack">0</b> On Track</span>
+              <span class="count-item"><i class="status-dot off-track"></i><b id="insightOffTrack">0</b> Off Track</span>
+            </div>
+          </div>
+        </section>
+        <section class="insight-consistency">
+          <h2>Consistency &amp; streak</h2>
+          <p id="consistencySummary" class="subtle"></p>
+          <div id="consistencyDetails" class="consistency-details"></div>
+        </section>
+      </div>
+      <section class="screen-panel heatmap-panel" aria-labelledby="heatmapTitle">
+        <div class="section-bar">
+          <div><h2 id="heatmapTitle">A year of small steps</h2><p class="section-hint">Choose any month to update its check-in.</p></div>
+        </div>
+        <div class="heatmap-scroll"><div id="heatmap" class="heatmap"></div></div>
+      </section>
+      <div class="insight-strips">
+        <section class="insight-strip"><h2>A gentle nudge</h2><div id="needsAttention"></div></section>
+        <section class="insight-strip"><h2>Most consistent</h2><div id="mostConsistent"></div></section>
+      </div>
+      <section class="screen-panel data-panel"><div><h2>Your data belongs to you.</h2><p class="subtle">Download a backup of your resolutions, check-ins and journal notes, or restore one later.</p></div><div class="action-row"><button class="go" type="button" id="exportData">Export my data</button><label class="plain import-label" for="importData">Import backup<input id="importData" type="file" accept="application/json,.json" hidden></label></div><p class="np-note" id="dataMessage" role="status" aria-live="polite"></p></section>
+    </div>
+  </section>
+</body>
+</html>

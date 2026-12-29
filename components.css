@@ -1,0 +1,11 @@
+/* Shared controls and accessible interaction states for Year in Motion. */
+* { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #b94440; outline-offset: 3px; }
+.go { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ap-accent); color: var(--ap-accent-ink); font-weight: 600; }
+.go:hover { filter: brightness(1.06); }
+.plain { min-height: 44px; padding: 0 12px; border: 0; background: transparent; font-weight: 600; }
+.plain:hover, .text-button:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -1,0 +1,25 @@
+/* Year in Motion — warm, calm design foundations */
+:root {
+  color-scheme: light;
+  --ap-bg: #fffdf5;
+  --ap-floor: #f2dfbd;
+  --ap-panel: #fffaf0;
+  --ap-panel-ink: #34302b;
+  --ap-ink: #70252b;
+  --ap-accent: #b94440;
+  --ap-accent-ink: #fffdf5;
+  --ap-violet: #e7c96f;
+  --ap-warn: #b85b48;
+  --ap-radius: 16px;
+  --ap-title-font: 700 1em/1.05 Georgia, 'Times New Roman', serif;
+  --ap-text-font: 'Rubik', Inter, ui-sans-serif, system-ui, sans-serif;
+  --status-done: #478879;
+  --status-on: #e7c96f;
+  --status-off: #c56c59;
+  --line-soft: #70252b24;
+  --panel-shadow: 0 12px 34px #59312b12;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--ap-bg); color: var(--ap-panel-ink); }
+::selection { background: #e7c96f88; color: #70252b; }
