@@ -12,6 +12,7 @@
 @media(max-width:760px){.app{display:block;padding-bottom:72px}.sidebar{position:fixed;top:auto;bottom:0;height:68px;width:100%;padding:6px 9px;border:0;border-top:1px solid var(--line);background:#f7f0e5ed;backdrop-filter:blur(15px)}.brand,.nav-label,.sidebar-bottom{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:6px 2px;font-size:9px}.nav button span{font-size:17px}.main{padding:23px 15px 30px}.topbar{margin-bottom:20px}.topbar h1{font-size:31px}.hero{padding:23px;min-height:200px}.hero-art{width:90px}.hero p{font-size:12px}.columns{grid-template-columns:1fr}.goal-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:25px}.world{padding:16px}.world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.plot{min-height:138px}.form-grid{grid-template-columns:1fr}.field.full,.form-actions{grid-column:auto}.insight-grid{grid-template-columns:1fr}.top-actions{gap:5px}.profile-dot{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <div class="app">
@@ -32,10 +33,85 @@
 <div class="world"><div class="world-top"><div><h3>The things you're growing</h3><p>Your progress, taking shape.</p></div><span class="pill" id="worldLevel">SEEDLING · LEVEL 1</span></div><div class="world-grid" id="worldGrid"></div></div>
 <div class="grid columns"><section class="panel"><h3>Goals in focus</h3><p class="muted">A gentle reminder of what you're working towards.</p><div class="goal-list" id="homeGoals"></div></section><section class="panel"><h3>Your companion says…</h3><p class="muted">A small reminder for today.</p><div class="streak"><strong id="mascotMessage">🌱</strong><span id="mascotSub">You don't have to do it all today.</span></div><div class="section-head"><div><h3>Today's intention</h3><p>One thing is enough.</p></div></div><button class="btn btn-primary" data-jump="journal">Write today's note</button></section></div>
 </section>
-<section class="view" id="view-goals"><div class="section-head"><div><h2>Your goals, your way.</h2><p>Give your intentions a name, a reason and room to evolve.</p></div><button class="btn btn-primary" id="newGoal">＋ Create a goal</button></div><div class="grid goal-grid" id="goalGrid"></div><div class="empty" id="goalEmpty" hidden>No goals yet. Start with one thing that matters to you. ✨</div></section>
-<section class="view" id="view-habits"><div class="section-head"><div><h2>Little things, often.</h2><p>Consistency is built gently. Check off what you did today.</p></div><button class="btn btn-primary" id="newHabit">＋ Add a habit</button></div><section class="panel"><h3>Today's habits</h3><p class="muted" id="habitDate"></p><div id="habitList"></div></section><div class="section-head"><div><h2>Your rhythm</h2><p>Your last 28 days, without judgement.</p></div></div><section class="panel"><div class="calendar" id="habitCalendar"></div></section></section>
-<section class="view" id="view-journal"><div class="section-head"><div><h2>Leave yourself a note.</h2><p>Notice what happened, how you felt and what you'd like tomorrow.</p></div></div><div class="grid columns"><section class="panel form-panel"><h3>Daily check-in</h3><form id="journalForm" class="form-grid"><label class="field">Date<input type="date" id="journalDate" required></label><label class="field">Mood<select id="journalMood"><option value="bright">😊 Good</option><option value="steady">🙂 Okay</option><option value="proud">✨ Proud</option><option value="tired">😴 Tired</option><option value="low">🌧️ A little low</option></select></label><label class="field full">One thing I did today<textarea id="journalWin" maxlength="500" placeholder="It can be tiny. It still counts."></textarea></label><label class="field full">Tomorrow, I want to…<input id="journalTomorrow" maxlength="180" placeholder="One gentle intention"></label><div class="form-actions"><button class="btn btn-primary">Save my note</button></div></form></section><section class="panel"><h3>Recent moments</h3><p class="muted">A collection of days you showed up.</p><div class="log-list" id="journalList"></div></section></div></section>
-<section class="view" id="view-insights"><div class="section-head"><div><h2>Look how far you've come.</h2><p>Your year in small, meaningful numbers.</p></div><button class="btn btn-soft" id="backupBtn">Export my data ↓</button></div><div class="grid insight-grid" id="insightGrid"></div><div class="section-head"><div><h2>Your reflection prompt</h2><p>A gentle starting point for looking back.</p></div></div><section class="panel"><h3 id="reflectionPrompt">What felt meaningful this week?</h3><p class="muted" id="reflectionHint">Use your journal entries as a starting point. Your notes stay private in this browser.</p><button class="btn btn-primary" data-jump="journal">Write a reflection</button></section><p class="footer-note">Your data is stored locally in this browser. Export a backup regularly. This version does not yet sync between devices or send your journal to an AI service.</p></section>
+<section class="view story-view" id="view-goals">
+  <header class="story-hero">
+    <div class="story-sparkle" aria-hidden="true">✦</div>
+    <div class="story-kicker">A little intention goes a long way</div>
+    <h2>Your goals, your way.</h2>
+    <p>Give the things that matter a name, a reason and room to grow. Every small step belongs in your story.</p>
+    <button class="btn btn-primary" id="newGoal">＋ Plant a new goal</button>
+  </header>
+  <div class="story-section-heading"><div><span class="story-kicker">What you're growing</span><h3>Your little beginnings</h3><p>Progress can be gentle and still be meaningful.</p></div><span class="story-flourish" aria-hidden="true">❋</span></div>
+  <div class="grid goal-grid story-goal-grid" id="goalGrid"></div>
+  <div class="empty story-empty" id="goalEmpty" hidden><span class="empty-star">✧</span><h3>Every big thing starts small.</h3><p>Choose one thing that matters to you and give it a place to grow.</p><button class="btn btn-primary" onclick="document.getElementById('newGoal').click()">Plant your first goal</button></div>
+  <p class="story-footer-note">You don't need a perfect plan. You just need a place to begin. ✨</p>
+</section>
+<section class="view story-view" id="view-habits">
+  <header class="story-hero">
+    <div class="story-sparkle" aria-hidden="true">✦</div>
+    <div class="story-kicker">Little things, often</div>
+    <h2>Make room for your rhythm.</h2>
+    <p>Habits are small promises you make to yourself. Keep them kind, keep them realistic, and let consistency grow in its own time.</p>
+    <button class="btn btn-primary" id="newHabit">＋ Add a little habit</button>
+  </header>
+  <div class="story-two-column">
+    <section class="panel story-panel">
+      <div class="story-panel-heading"><div><span class="story-kicker">Today, gently</span><h3>Your daily rituals</h3><p id="habitDate"></p></div><span class="story-icon" aria-hidden="true">☀</span></div>
+      <div id="habitList"></div>
+    </section>
+    <aside class="panel story-quote-panel"><span class="story-icon" aria-hidden="true">❀</span><span class="story-kicker">A note to yourself</span><h3>Small steps are still steps.</h3><p>You don't have to do everything today. Choose what feels possible, celebrate what you complete, and begin again whenever you need.</p><span class="story-quote-mark" aria-hidden="true">“</span></aside>
+  </div>
+  <section class="panel story-panel story-calendar-panel">
+    <div class="story-panel-heading"><div><span class="story-kicker">Your recent rhythm</span><h3>28 days of showing up</h3><p>A little record of the days you made time for yourself.</p></div><span class="story-icon" aria-hidden="true">✧</span></div>
+    <div class="calendar" id="habitCalendar"></div>
+    <div class="story-calendar-legend"><span><i></i> A day with a completed habit</span><span>Every day is a fresh start.</span></div>
+  </section>
+</section>
+<section class="view story-view" id="view-journal">
+  <header class="story-hero">
+    <div class="story-sparkle" aria-hidden="true">✦</div>
+    <div class="story-kicker">A moment just for you</div>
+    <h2>Leave yourself a little note.</h2>
+    <p>Pause for a moment. Notice what happened, how you felt, and what you want to carry into tomorrow. These ordinary moments become your story.</p>
+  </header>
+  <div class="story-two-column story-journal-layout">
+    <section class="panel story-panel story-writing-panel">
+      <div class="story-panel-heading"><div><span class="story-kicker">Today's page</span><h3>How was your day?</h3><p>There is no right way to reflect.</p></div><span class="story-icon" aria-hidden="true">✎</span></div>
+      <form id="journalForm" class="form-grid">
+        <label class="field">Date<input type="date" id="journalDate" required></label>
+        <label class="field">How are you feeling?<select id="journalMood"><option value="bright">😊 Good</option><option value="steady">🙂 Okay</option><option value="proud">✨ Proud</option><option value="tired">😴 Tired</option><option value="low">🌧️ A little low</option></select></label>
+        <label class="field full">One thing I did today<textarea id="journalWin" maxlength="500" placeholder="It can be tiny. It still counts."></textarea></label>
+        <label class="field full">A little intention for tomorrow<input id="journalTomorrow" maxlength="180" placeholder="Tomorrow, I'd like to…"></label>
+        <div class="form-actions"><button class="btn btn-primary">Save this moment ✧</button></div>
+      </form>
+      <p class="story-privacy-note">Your words stay in this browser, in your own little corner of the internet.</p>
+    </section>
+    <section class="panel story-panel story-memory-panel">
+      <div class="story-panel-heading"><div><span class="story-kicker">Collected moments</span><h3>Pages from your year</h3><p>Little things worth remembering.</p></div><span class="story-icon" aria-hidden="true">♡</span></div>
+      <div class="log-list" id="journalList"></div>
+    </section>
+  </div>
+  <p class="story-footer-note">One day, these little notes will remind you how far you've come. ✨</p>
+</section>
+<section class="view story-view" id="view-insights">
+  <header class="story-hero">
+    <div class="story-sparkle" aria-hidden="true">✦</div>
+    <div class="story-kicker">A kinder kind of progress report</div>
+    <h2>Look how far you've come.</h2>
+    <p>Your year is made of more than milestones. These little numbers are reminders of the goals you planted, the habits you practiced and the moments you chose to remember.</p>
+    <button class="btn btn-soft" id="backupBtn">Export a keepsake of your year ↓</button>
+  </header>
+  <div class="story-section-heading"><div><span class="story-kicker">Your year, in little numbers</span><h3>Progress worth celebrating</h3><p>No scorecards here. Just a snapshot of the life you're growing.</p></div><span class="story-flourish" aria-hidden="true">✧</span></div>
+  <div class="grid insight-grid story-insight-grid" id="insightGrid"></div>
+  <section class="panel story-prompt-panel">
+    <div class="story-prompt-decoration" aria-hidden="true">❋</div>
+    <span class="story-kicker">A question to carry with you</span>
+    <h3 id="reflectionPrompt">What felt meaningful this week?</h3>
+    <p class="muted" id="reflectionHint">Use your journal entries as a starting point. Your notes stay private in this browser.</p>
+    <button class="btn btn-primary" data-jump="journal">Write a reflection ✧</button>
+  </section>
+  <p class="footer-note story-footer-note">Your data is stored locally in this browser. Export a backup regularly. This version does not yet sync between devices or send your journal to an AI service.</p>
+</section>
 </main></div>
 <div class="modal" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Plant a new goal</h2><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><form id="goalForm" class="form-grid"><label class="field full">What would you like to grow?<input id="goalName" maxlength="60" required placeholder="e.g. Read more books"></label><label class="field full">Why does it matter?<textarea id="goalWhy" maxlength="180" placeholder="A reminder for the days you need one."></textarea></label><label class="field">Category<select id="goalCategory"><option value="learning">Learning</option><option value="health">Health & movement</option><option value="career">Career & craft</option><option value="wellbeing">Wellbeing</option><option value="money">Money</option><option value="creative">Creativity</option><option value="other">Something else</option></select></label><label class="field">Target progress (%)<input id="goalTarget" type="number" min="1" max="100" value="100"></label><div class="form-actions"><button class="btn btn-primary">Save goal</button><button class="btn btn-line" type="button" id="cancelModal">Cancel</button></div></form></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
