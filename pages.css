@@ -1,0 +1,74 @@
+/* Secondary-page redesign only. The home/dashboard has no selectors in this file. */
+.story-view{padding:8px 0 38px;max-width:1120px;margin:0 auto}
+.story-view .story-hero{position:relative;overflow:hidden;margin:4px 0 30px;padding:clamp(25px,4vw,43px);border:1px solid #e8d9c5;border-radius:24px;background:radial-gradient(circle at 92% 12%,#f1dfbd 0 3px,transparent 4px),linear-gradient(125deg,#fffdf8 0%,#f8efe2 58%,#f3e4d2 100%);box-shadow:0 15px 42px #5a38200b}
+.story-view .story-hero:after{content:"✧  ✦  ✧";position:absolute;right:25px;bottom:18px;color:#c99c4d55;font:26px Georgia,serif;letter-spacing:13px;pointer-events:none}
+.story-view .story-sparkle{position:absolute;right:42px;top:22px;color:#c99c4d;font-size:30px;opacity:.75}
+.story-view .story-kicker{display:block;margin-bottom:8px;color:#9b6c45;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.story-view .story-hero h2{max-width:760px;margin:0;color:#762b32;font:700 clamp(30px,4vw,46px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.025em}
+.story-view .story-hero p{max-width:650px;margin:12px 0 21px;color:#78675c;font-size:14px;line-height:1.8}
+.story-view .story-hero .btn{position:relative;z-index:1}
+.story-view .story-section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:30px 2px 16px}
+.story-view .story-section-heading h3,.story-view .story-panel-heading h3{margin:0;color:#49312d;font:700 clamp(22px,3vw,29px)/1.15 'Playfair Display',Georgia,serif}
+.story-view .story-section-heading p,.story-view .story-panel-heading p{margin:5px 0 0;color:#8b7a6e;font-size:12px;line-height:1.6}
+.story-view .story-flourish{color:#c99c4d;font-size:35px}
+.story-view .story-panel{padding:clamp(18px,2.8vw,27px);border:1px solid #e9dfd1;border-radius:20px;background:#fffdf9;box-shadow:0 12px 35px #4c30200a}
+.story-view .story-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:19px}
+.story-view .story-panel-heading .story-kicker{margin-bottom:6px}
+.story-view .story-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #ead8bb;border-radius:15px;background:#fbf2e5;color:#9b6c45;font-size:21px}
+.story-view .story-two-column{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.8fr);gap:17px;align-items:stretch}
+.story-view .story-quote-panel{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:230px;background:linear-gradient(145deg,#762b32,#8f3c40);border:0;color:#fff5e9}
+.story-view .story-quote-panel .story-kicker{color:#e9cfa7}
+.story-view .story-quote-panel h3{max-width:280px;margin:5px 0 10px;color:#fff8ed;font:700 28px/1.15 'Playfair Display',Georgia,serif}
+.story-view .story-quote-panel p{max-width:300px;margin:0;color:#f4e3d5;font-size:13px;line-height:1.8}
+.story-view .story-quote-mark{position:absolute;right:18px;bottom:-46px;color:#ffffff12;font:160px Georgia,serif}
+.story-view .story-goal-grid{gap:16px}
+.story-view .goal-card{position:relative;overflow:hidden;padding:21px;border:1px solid #e8ddce;border-radius:19px;background:#fffdf9;box-shadow:0 10px 28px #4c302009;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.story-view .goal-card:hover{transform:translateY(-3px);border-color:#d7bd91;box-shadow:0 15px 34px #4c302012}
+.story-view .goal-card:before{position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#762b32,#c99c4d);content:""}
+.story-view .goal-card h3{margin:14px 0 7px;color:#4a302c;font:700 24px/1.15 'Playfair Display',Georgia,serif}
+.story-view .goal-card>p{min-height:40px;color:#85766c;font-size:12px;line-height:1.7}
+.story-view .goal-card .emoji{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#f7ecdc;font-size:22px}
+.story-view .goal-card .pill{background:#f8efe3;color:#8b6245}
+.story-view .goal-card .progress{height:7px;margin-top:18px;background:#eee5d8}
+.story-view .goal-card .progress i{background:linear-gradient(90deg,#762b32,#c99c4d)}
+.story-view .goal-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.story-view .goal-actions .btn{padding:8px 12px;font-size:11px}
+.story-view .story-empty{padding:42px 20px;border:1px dashed #d7c4aa;border-radius:20px;background:#fffaf2;text-align:center}
+.story-view .story-empty h3{margin:7px 0;color:#762b32;font:700 25px 'Playfair Display',Georgia,serif}
+.story-view .story-empty p{margin:0 0 17px;color:#84756b;font-size:13px}
+.story-view .empty-star{color:#c99c4d;font-size:32px}
+.story-view .habit-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #f0e8dd}
+.story-view .habit-row:last-child{border-bottom:0}
+.story-view .habit-row strong{color:#4a3832;font-size:13px}
+.story-view .habit-row small{display:block;margin-top:4px;color:#958579;font-size:11px}
+.story-view .habit-row .check{width:34px;height:34px;border:1px solid #ddcfbb;border-radius:50%;background:#fffaf3;color:#8a6b50;font-weight:700}
+.story-view .habit-row .check.done{border-color:#762b32;background:#762b32;color:white}
+.story-view .story-calendar-panel{margin-top:17px}
+.story-view .calendar{gap:8px}
+.story-view .calendar .day{display:grid;place-items:center;min-height:38px;border:1px solid #eee5da;border-radius:10px;background:#fbf8f2;color:#9b8b7f;font-size:11px}
+.story-view .calendar .day.done{border-color:#d6b777;background:#f2e4c9;color:#762b32;font-weight:700}
+.story-view .calendar .day.today{outline:2px solid #762b32;outline-offset:2px}
+.story-view .story-calendar-legend{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#938276;font-size:10px}
+.story-view .story-calendar-legend i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:3px;background:#d6b777}
+.story-view .story-writing-panel .form-grid{gap:14px}
+.story-view .story-writing-panel .field{color:#6e594e;font-size:11px;font-weight:700;letter-spacing:.03em}
+.story-view .story-writing-panel .field input,.story-view .story-writing-panel .field select,.story-view .story-writing-panel .field textarea{margin-top:7px;border:1px solid #e6dbcd;border-radius:12px;background:#fffaf4;color:#493a34;padding:12px;font-size:13px}
+.story-view .story-writing-panel .field textarea{min-height:130px;line-height:1.7}
+.story-view .story-writing-panel .field input:focus,.story-view .story-writing-panel .field select:focus,.story-view .story-writing-panel .field textarea:focus{border-color:#b77d5b;box-shadow:0 0 0 3px #c99c4d20;outline:0}
+.story-view .story-privacy-note{margin:15px 0 0;color:#9a8a7c;font-size:10px;line-height:1.6}
+.story-view .log{margin:0 0 10px;padding:13px 14px;border:1px solid #eee4d7;border-left:3px solid #c99c4d;border-radius:12px;background:#fffaf4}
+.story-view .log strong{color:#762b32;font-size:11px}
+.story-view .log p{margin:6px 0 0;color:#77685e;font-size:12px;line-height:1.7}
+.story-view .story-insight-grid{gap:13px}
+.story-view .insight{position:relative;overflow:hidden;min-height:145px;padding:19px;border:1px solid #e9dfd1;border-radius:18px;background:#fffdf9;box-shadow:0 10px 26px #4c302009}
+.story-view .insight:after{position:absolute;right:12px;top:4px;color:#c99c4d44;content:"✧";font-size:35px}
+.story-view .insight strong{display:block;color:#762b32;font:700 34px 'Playfair Display',Georgia,serif}
+.story-view .insight b{display:block;margin-top:6px;color:#55413a;font-size:12px}
+.story-view .insight p{margin:6px 0 0;color:#948477;font-size:10px;line-height:1.6}
+.story-view .story-prompt-panel{position:relative;overflow:hidden;margin-top:18px;padding:clamp(23px,4vw,36px);background:linear-gradient(120deg,#f8eee0,#fffaf3)}
+.story-view .story-prompt-panel h3{max-width:690px;margin:7px 0;color:#762b32;font:700 clamp(24px,3.4vw,34px)/1.2 'Playfair Display',Georgia,serif}
+.story-view .story-prompt-panel .muted{max-width:620px;color:#85766c;font-size:12px;line-height:1.7}
+.story-view .story-prompt-decoration{position:absolute;right:26px;top:15px;color:#c99c4d55;font-size:65px}
+.story-view .story-footer-note{margin:25px auto 0;color:#9a8878;font:italic 14px 'Playfair Display',Georgia,serif;text-align:center}
+@media(max-width:760px){.story-view .story-two-column{grid-template-columns:1fr}.story-view .story-hero{padding:25px 21px}.story-view .story-sparkle{right:20px}.story-view .story-calendar-legend{flex-direction:column}.story-view .story-section-heading{margin-top:23px}}
+@media(prefers-reduced-motion:reduce){.story-view *{transition:none!important;scroll-behavior:auto!important}}
