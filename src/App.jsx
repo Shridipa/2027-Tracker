@@ -12,7 +12,7 @@ import Cultivator from './components/Cultivator'
 import GoalForm from './components/GoalForm'
 import InsightsView from './components/views/InsightsView'
 
-export default function App({ userId }) {
+export default function App({ userId, onSignOut }) {
   const store = useStore(userId)
   const [tab, setTab] = useState(0)
   const [sel, setSel] = useState()
@@ -33,7 +33,7 @@ export default function App({ userId }) {
   const { sync } = store
   if (!sync.ready) return <div className="p-10 text-center"><p>{sync.status || 'Loading your year…'}</p>{sync.status && <button className="btn mt-3" onClick={sync.retry}>Try again</button>}</div>
   return <MotionConfig reducedMotion="user">
-    <Navbar {...{ tab, setTab, openForm }} sample={[...store.list, ...store.habits, ...store.journal].some(x => x.example)} />
+    <Navbar {...{ tab, setTab, openForm, onSignOut }} sample={[...store.list, ...store.habits, ...store.journal].some(x => x.example)} />
     <main className="w-full px-4 pb-24 md:pb-6"><p className="mb-3 text-center text-muted">A year, at your pace. The Year of the Goat begins in February 2027.</p><div className={tab ? 'xian' : ''}>{tab > 0 && <Cultivator {...props} />}<View {...props} /></div><Backup backup={store.backup} restore={store.restore} cloud={!!userId} busy={sync.status !== '' && sync.status !== 'Saved'} importLocal={store.importLocal} /></main>
     {userId && sync.status && <div role="status" className="fixed bottom-20 right-3 z-30 rounded-lg border border-gold bg-white px-3 py-2 shadow md:bottom-3">{sync.status}{sync.status.startsWith('Not') && <button className="ml-2 underline" onClick={sync.retry}>Retry</button>}</div>}
     <AnimatePresence>
